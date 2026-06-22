@@ -492,15 +492,29 @@ button {
   font-size: clamp(1.25rem, 2vw, 1.55rem);
 }
 
-.project-heading a {
+.project-links {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.project-links a {
   display: grid;
   place-items: center;
-  flex: 0 0 auto;
   width: 40px;
   height: 40px;
   border-radius: 999px;
   background: #eff7f4;
   color: #0e7c7b;
+}
+
+.project-period {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: -8px;
+  color: #b24843;
+  font-size: 0.84rem;
+  font-weight: 860;
 }
 
 .project-body p,

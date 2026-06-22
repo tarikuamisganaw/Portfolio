@@ -52,14 +52,40 @@ const skills = [
   'MeTTa',
   'NetworkX',
   'LangChain',
+  'LangGraph',
+  'RAG architectures',
+  'Next.js',
+  'Supabase',
+  'MongoDB',
+  'PostgreSQL',
+  'Docker',
+  'Vercel',
+  'Hugging Face',
 ];
 
 const projects = [
+  {
+    name: 'Smart Lead Assistant',
+    impact:
+      'Built a production-grade AI Lead Assistant using LangGraph and FastAPI that qualifies prospects via RAG and routes risky requests to humans. Designed an agentic workflow with intent routing, fallbacks, and safety checks, featuring a Next.js and Supabase dashboard, Slack alerts, and Google Sheets tracking. Deployed on Hugging Face and Vercel.',
+    github: 'https://github.com/tarikuamisganaw/smartlead-agent.git',
+    demo: 'https://smartlead-agent.vercel.app/',
+    tags: ['LangGraph', 'FastAPI', 'RAG', 'Next.js', 'Supabase', 'Slack', 'Google Sheets'],
+    screenshots: [
+      '/projects/smartlead/chat.png',
+      '/projects/smartlead/overview.png',
+      '/projects/smartlead/rag-chat.png',
+      '/projects/smartlead/sheets.png',
+      '/projects/smartlead/slack.png',
+      '/projects/smartlead/documents.png',
+    ],
+  },
   {
     name: 'AI Agentic Research Assistant',
     impact:
       'Built a production-ready self-verifying RAG application using FastAPI, FAISS, Gemini API, and React to generate grounded answers from PDF documents with confidence scoring, citation tracking, and dynamic clarification routing for hallucination-resistant AI responses.',
     github: 'https://github.com/tarikuamisganaw/AI-Agentic-Research-Assistant.git',
+    demo: 'https://ai-agentic-research-assistant.vercel.app/',
     tags: ['FastAPI', 'FAISS', 'Gemini API', 'React'],
     screenshots: [
       'https://dndlidgnkmmubchimejr.supabase.co/storage/v1/object/public/avatars/screenshots/user_3DXGg6WWZs5g7WGPEeH3HpHSUxY/6aff0df8-4237-4c72-a3d5-ba597670181d.png',
@@ -71,6 +97,7 @@ const projects = [
     impact:
       'Built a production-grade RAG document assistant using FastAPI, FAISS, SentenceTransformers, and React to process PDF documents and deliver context-aware answers with adaptive retrieval, page-level citations, and sub-millisecond vector similarity search.',
     github: 'https://github.com/tarikuamisganaw/Ai-knowledge-assistant.git',
+    demo: 'https://ai-knowledge-assistant-pied.vercel.app/',
     tags: ['RAG', 'SentenceTransformers', 'FAISS', 'React'],
     screenshots: [
       'https://dndlidgnkmmubchimejr.supabase.co/storage/v1/object/public/avatars/screenshots/user_3DXGg6WWZs5g7WGPEeH3HpHSUxY/8e6a093a-089a-400d-8a18-bd1ffadd28be.png',
@@ -253,10 +280,30 @@ function ProjectCard({ project }) {
       <div className="project-body">
         <div className="project-heading">
           <h3>{project.name}</h3>
-          <a href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.name} repository`}>
-            <ArrowUpRight size={20} />
-          </a>
+          <div className="project-links">
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${project.name} repository`}
+              >
+                <Github size={18} />
+              </a>
+            )}
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${project.name} live demo`}
+              >
+                <ArrowUpRight size={18} />
+              </a>
+            )}
+          </div>
         </div>
+        {project.period && <span className="project-period">{project.period}</span>}
         <p>{project.impact}</p>
         <div className="tag-row">
           {project.tags.map((tag) => (
